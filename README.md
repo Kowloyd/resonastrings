@@ -116,6 +116,9 @@ validate with `auval -v aumu RsSt Rsna`.
 
 ### Windows (VST3, Standalone)
 
+Quick way (PowerShell): `.\build_windows.ps1 -Tests -Install` (details and
+troubleshooting in [`docs/WINDOWS.md`](docs/WINDOWS.md)). Manual:
+
 ```bat
 cmake -S . -B build -G "Visual Studio 17 2022" -A x64
 cmake --build build --config Release --target ResonaStrings_All

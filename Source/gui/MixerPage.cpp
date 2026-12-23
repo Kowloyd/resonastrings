@@ -162,7 +162,7 @@ void MixerPage::timerCallback()
 void MixerPage::paint (juce::Graphics& g)
 {
     drawPanel (g, channelArea, "CHANNELS");
-    drawPanel (g, fxArea, juce::String (getSectionDefinition (selected).name).toUpperCase() + "  ·  CHANNEL EFFECTS");
+    drawPanel (g, fxArea, juce::String (getSectionDefinition (selected).name).toUpperCase() + "  |  CHANNEL EFFECTS");
     drawPanel (g, masterArea, "MASTER EFFECTS");
     for (const auto& c : channels)
     {

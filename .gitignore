@@ -31,3 +31,5 @@ Thumbs.db
 *.app/
 build-mac/
 build-asan/
+build-win/
+build-win-tests/

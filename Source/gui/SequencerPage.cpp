@@ -408,7 +408,7 @@ void SequencerPage::timerCallback()
     {
         shownPattern = index;
         grid.setPattern (&p);
-        patternTitle = "PATTERN " + juce::String (index + 1) + (index < 4 ? juce::String ("  ·  ") + perf::PatternBank::factoryName (index) : juce::String());
+        patternTitle = "PATTERN " + juce::String (index + 1) + (index < 4 ? juce::String ("  |  ") + perf::PatternBank::factoryName (index) : juce::String());
         repaint (editArea);
     }
     const int mode = juce::jlimit (0, 2, p.mode.load());
@@ -424,7 +424,7 @@ void SequencerPage::paint (juce::Graphics& g)
 {
     drawPanel (g, slotArea, "PATTERN SLOTS");
     drawPanel (g, playArea, "PLAYBACK");
-    drawPanel (g, sectionArea, "SECTIONS  (ROUTING · OWN PATTERN · DEPTH · STEP OFFSET)");
+    drawPanel (g, sectionArea, "SECTIONS  (ROUTING | OWN PATTERN | DEPTH | STEP OFFSET)");
     drawPanel (g, editArea, patternTitle);
 }
 

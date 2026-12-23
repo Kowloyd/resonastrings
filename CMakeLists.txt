@@ -30,6 +30,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
+# MSVC: sources are UTF-8 (kept ASCII, but be explicit), large objects
+# (parameter layout), standard conformance.
+if (MSVC)
+    add_compile_options(/utf-8 /bigobj /permissive- /Zc:__cplusplus)
+endif()
+
 option(RESONA_BUILD_PLUGIN "Build the JUCE plugin targets" ON)
 option(RESONA_BUILD_PRESET_QC "Build the factory preset audio checker (needs the plugin build)" OFF)
 option(RESONA_BUILD_TESTS  "Build the JUCE-free DSP unit tests" ON)

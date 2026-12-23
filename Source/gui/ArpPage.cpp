@@ -243,7 +243,7 @@ void ArpPage::timerCallback()
 
 void ArpPage::paint (juce::Graphics& g)
 {
-    drawPanel (g, topArea, "ARPEGGIATOR  ·  ROUTING  ·  CLOCK");
+    drawPanel (g, topArea, "ARPEGGIATOR  |  ROUTING  |  CLOCK");
     drawPanel (g, settingsArea, "SETTINGS");
     drawPanel (g, gridArea, "CUSTOM PATTERN (MODE = CUSTOM)");
     g.setColour (palette::textDim);

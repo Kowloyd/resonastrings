@@ -244,7 +244,7 @@ int SectionEngine::noteOn (int note, float velocity, int midiChannel, int maxNew
     }
 
     // --- Short-note detection: fast repetitions in a sustained articulation
-    //     are played as separate détaché strokes.
+    //     are played as separate detache strokes.
     if (art.shortNoteDetection && sinceLastNote < art.shortNoteMs
         && articulation::isSustainedBowing (articulationForNote) && articulationForNote != Articulation::Legato)
         articulationForNote = Articulation::Detache;

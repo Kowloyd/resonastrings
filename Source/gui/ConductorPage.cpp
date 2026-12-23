@@ -99,8 +99,8 @@ void ConductorPage::paint (juce::Graphics& g)
 {
     drawPanel (g, coordArea, "ENSEMBLE COORDINATION");
     drawPanel (g, gestureArea, "DYNAMICS GESTURE");
-    drawPanel (g, divisiArea, "DIVISI  ·  ARTICULATION");
-    drawPanel (g, balanceArea, "SECTION BALANCE  ·  ENTRY DELAY");
+    drawPanel (g, divisiArea, "DIVISI  |  ARTICULATION");
+    drawPanel (g, balanceArea, "SECTION BALANCE  |  ENTRY DELAY");
 
     // Hairpin meter: centre = written dynamics.
     const auto m = hairpinMeter.toFloat();
@@ -117,7 +117,7 @@ void ConductorPage::paint (juce::Graphics& g)
     g.setFont (juce::Font (juce::FontOptions (11.0f)));
     const char* text[3] = {
         "Every section plays the notes in its range (and on its own MIDI channel).",
-        "Ch 1 Violins I  ·  Ch 2 Violins II  ·  Ch 3 Violas  ·  Ch 4 Cellos  ·  Ch 5 Basses",
+        "Ch 1 Violins I  |  Ch 2 Violins II  |  Ch 3 Violas  |  Ch 4 Cellos  |  Ch 5 Basses",
         "Chords are voiced: top note Violins I, then Violins II, Violas, Cellos; lowest note Basses (20 ms gather)." };
     g.drawFittedText (text[juce::jlimit (0, 2, divisiMode)], divisiText, juce::Justification::centredLeft, 2);
 

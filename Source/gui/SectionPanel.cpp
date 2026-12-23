@@ -199,9 +199,13 @@ void SectionModule::resized()
     mode->setBounds (b.removeFromTop (unit * 2 / 3));
     b.removeFromTop (pad * 2);
 
-    // Volume large on its own row, then pan + residual.
-    volume->setBounds (b.removeFromTop (unit * 2).withSizeKeepingCentre (unit * 2, unit * 2));
-    auto knobs = b.removeFromTop (static_cast<int> (unit * 1.6f));
+    // Volume large on its own row, then pan + residual; the knobs share all
+    // of the remaining height (no empty band at the bottom of the module).
+    b.removeFromBottom (pad);
+    auto volumeRow = b.removeFromTop (b.getHeight() * 56 / 100);
+    const int volumeSize = std::min (volumeRow.getWidth(), volumeRow.getHeight());
+    volume->setBounds (volumeRow.withSizeKeepingCentre (volumeSize, volumeSize));
+    auto knobs = b;
     const int w = knobs.getWidth() / 2;
     pan->setBounds (knobs.removeFromLeft (w).reduced (pad));
     residualMix->setBounds (knobs.reduced (pad));

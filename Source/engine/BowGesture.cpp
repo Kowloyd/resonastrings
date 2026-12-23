@@ -350,7 +350,7 @@ GestureFrame BowGesture::advance (int samples, const ArticulationSettings& setti
     level *= lerp (1.0f, 0.55f + 0.45f * startInfo.velocity, env.velocitySensitivity * amount);
 
     if (art == Articulation::Portato && t > attackSeconds)
-        level *= 0.72f + 0.28f * std::exp (-(t - attackSeconds) / 0.25f); // louré: each note leans and relaxes
+        level *= 0.72f + 0.28f * std::exp (-(t - attackSeconds) / 0.25f); // loure: each note leans and relaxes
     if (accent > 0.0f)
     {
         const float a = accent * std::exp (-t / accentDecay);
