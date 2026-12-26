@@ -1,0 +1,13 @@
+build-win/ResonaStrings_artefacts/Release/Standalone/:
+total 7240
+drwxr-xr-x 1 runneradmin 197121       0 Dec 26 16:42 .
+drwxr-xr-x 1 runneradmin 197121       0 Dec 26 16:42 ..
+-rwxr-xr-x 1 runneradmin 197121 7413248 Dec 26 16:44 Resona Strings.exe
+
+build-win/ResonaStrings_artefacts/Release/VST3/:
+total 8
+drwxr-xr-x 1 runneradmin 197121    0 Dec 26 16:40 .
+drwxr-xr-x 1 runneradmin 197121    0 Dec 26 16:42 ..
+-rw-r--r-- 1 runneradmin 197121  981 Dec 26 16:40 Resona Strings.exp
+-rw-r--r-- 1 runneradmin 197121 2248 Dec 26 16:40 Resona Strings.lib
+drwxr-xr-x 1 runneradmin 197121    0 Dec 26 16:40 Resona Strings.vst3
