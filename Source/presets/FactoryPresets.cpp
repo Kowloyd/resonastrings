@@ -438,7 +438,7 @@ bool parameterRange (const std::string& fullId, float& lo, float& hi)
     }
     static const std::map<std::string, std::pair<float, float>> ranges = {
         { params::id::enabled, { 0, 1 } }, { params::id::pan, { -1, 1 } }, { params::id::spread, { 0, 1 } },
-        { params::id::articulation, { 0, kNumArticulations - 1 } }, { params::id::bowNoise, { 0, 1 } }, { params::id::bowPressure, { 0, 1 } },
+        { params::id::articulation, { 0.0f, static_cast<float> (kNumArticulations - 1) } }, { params::id::bowNoise, { 0, 1 } }, { params::id::bowPressure, { 0, 1 } },
         { params::id::damping, { 0, 1 } }, { params::id::body, { 0, 1 } }, { params::id::tune, { -50, 50 } },
         { params::id::soundMode, { 0, 2 } }, { params::id::residualMix, { 0, 1 } }, { params::id::physicalBlend, { 0, 1 } },
         { params::id::spectralMorph, { 0, 1 } }, { params::id::ensembleMode, { 0, 2 } }, { params::id::tightness, { 0, 1 } },

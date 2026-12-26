@@ -105,8 +105,8 @@ host name/version, OS, sample rate and buffer size.
 - [ ] Activity lamp lights while a section sounds
 
 ## Windows (build_windows.ps1, docs/WINDOWS.md)
-- [ ] `.\build_windows.ps1 -Tests` builds and passes the 104 engine tests with MSVC
-- [ ] VST3 and Standalone build in Release x64 without errors
+- [x] `.\build_windows.ps1 -Tests` builds and passes the 104 engine tests with MSVC (CI, VS 2026)
+- [x] VST3 and Standalone build in Release x64 without errors (CI, 26 Dec 2026)
 - [ ] Standalone: WASAPI device and MIDI input work, all 12 pages render at 100 % and 150 % (high-DPI)
 - [ ] VST3 loads in Cubase / Reaper / Ableton Live / FL Studio / Studio One; project save and reload restores state
 - [ ] Outputs 2-5 (per-section routing) appear in the host

@@ -3,7 +3,7 @@
 ## Requirements
 
 - Windows 10 or 11, x64.
-- Visual Studio 2022 (Community is fine) with **Desktop development with C++**.
+- Visual Studio 2022 or 2026 (Community is fine) with **Desktop development with C++**.
 - CMake 3.22+ (tick "Add CMake to the system PATH") and Git for Windows.
 - Internet on the first configure: JUCE 8.0.4 is downloaded (or put a JUCE
   checkout in `external\JUCE`).
@@ -52,11 +52,17 @@ cmake --build build-win --config Release --target ResonaStrings_All
 
 ## Status of this build
 
-The engine is plain C++20 and builds and passes its tests with GCC 13 and
-Clang 18 (no compiler extensions, no variable-length arrays, no platform
-headers). It has not been compiled with MSVC yet, and the plugin layer has
-not been compiled with the real JUCE on any platform. Expect a short round
-of fixes on the first build; send the first errors from `build-win\build-log.txt`.
+Built successfully on 26 Dec 2026 on a GitHub-hosted Windows runner
+(Visual Studio 2026 / MSVC 19.52, CMake 4.5, JUCE 8.0.4, Release x64):
+104/104 engine tests pass with MSVC, the VST3 and the Standalone app link,
+and the VST3 moduleinfo step (which loads the plugin) succeeded. The build
+script picks "Visual Studio 17 2022" or "Visual Studio 18 2026"
+automatically. Not yet checked: playing it in hosts (see the checklist).
+
+The CI workflow lives only on the `windows-build` branch
+(`.github/workflows/windows-build.yml`): it runs when that branch is pushed,
+uploads the VST3 + Standalone as the `ResonaStrings-Windows-x64` artifact and
+writes the logs to the `windows-build-logs` branch. Nothing runs on `main`.
 
 ## Distribution (later)
 

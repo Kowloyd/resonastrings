@@ -2,7 +2,7 @@
 
 ## Not yet done
 
-1. **The plugin layer has never been compiled.** JUCE is not available in
+1. **The plugin layer has been compiled only on Windows (MSVC) so far; macOS (Xcode) and Linux plugin builds have not run.** JUCE is not available in
    the development environment, and per your instructions no platform
    build was run. All JUCE code (processor, ~430 parameters, preset
    manager, 12 GUI pages, preset QC tool) is written against JUCE 8 but
@@ -10,8 +10,8 @@
    declaration-only JUCE 8 API subset (Tools/syntax-check), so remaining
    errors should be few, API-level ones. Then GUI layout review at
    every scale (50-150 %), then host tests (see VALIDATION_CHECKLIST.md).
-2. **MSVC (Windows)** has not compiled the code yet; the engine is checked
-   with GCC and Clang. See docs/WINDOWS.md.
+2. **Windows**: compiled and linked with MSVC (VS 2026) on 26 Dec 2026,
+   tests pass; not yet played in a host. See docs/WINDOWS.md.
 3. **Audio check of the 200 presets** (Tools/PresetQC.cpp) needs that
    build. The JUCE-free checks (count, names, ranges, no duplicates) pass.
 4. **SIMD / multithreading** of the string models (docs/CPU.md).
