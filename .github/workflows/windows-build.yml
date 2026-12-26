@@ -1,0 +1,51 @@
+# Windows build (VST3 + Standalone, x64) - runs only on the windows-build
+# branch or by hand. Public repository: GitHub-hosted runner minutes are free.
+name: Windows build
+
+on:
+  push:
+    branches: [windows-build]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with build_windows.ps1 (tests + plugin)
+        id: build
+        shell: powershell
+        run: |
+          powershell -ExecutionPolicy Bypass -File .\build_windows.ps1 -Tests *>&1 | Tee-Object -FilePath ci-console.txt
+          exit $LASTEXITCODE
+
+      - name: Upload plugin
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ResonaStrings-Windows-x64
+          path: |
+            build-win/ResonaStrings_artefacts/Release/VST3/
+            build-win/ResonaStrings_artefacts/Release/Standalone/
+          if-no-files-found: error
+
+      - name: Publish logs to the windows-build-logs branch
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /tmp/logs
+          cp ci-console.txt /tmp/logs/ 2>/dev/null || true
+          cp build-win/build-log.txt /tmp/logs/ 2>/dev/null || true
+          echo "${{ github.sha }} ${{ steps.build.outcome }}" > /tmp/logs/status.txt
+          ls -la build-win/ResonaStrings_artefacts/Release/*/ > /tmp/logs/artefacts.txt 2>&1 || true
+          git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
+          git checkout --orphan windows-build-logs
+          git rm -rfq . ; git clean -fdxq -e /tmp
+          cp /tmp/logs/* .
+          git add -A; git commit -qm "Windows build logs for ${{ github.sha }}"
+          git push -f origin windows-build-logs

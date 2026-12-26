@@ -19,7 +19,9 @@ param(
     [switch]$Debug
 )
 
-$ErrorActionPreference = "Stop"
+# "Continue": native tools write progress to stderr, which Windows PowerShell 5
+# would otherwise turn into terminating errors. Exit codes are checked instead.
+$ErrorActionPreference = "Continue"
 Set-Location -Path $PSScriptRoot
 $Config = if ($Debug) { "Debug" } else { "Release" }
 
@@ -32,20 +34,27 @@ function Require($cmd, $hint) {
 Require "cmake" "install CMake 3.22+ from https://cmake.org/download and tick 'Add CMake to PATH'"
 Require "git"   "install Git for Windows from https://git-scm.com"
 
-# Visual Studio 2022 with the C++ workload (vswhere ships with the VS installer).
+# Visual Studio 2022 or newer with the C++ workload (vswhere ships with the VS installer).
 $vswhere = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer\vswhere.exe"
 if (-not (Test-Path $vswhere)) {
     Write-Host "Visual Studio 2022 not found. Install it (Community is fine) with 'Desktop development with C++'." -ForegroundColor Red
     exit 1
 }
-$vs = & $vswhere -latest -version "[17.0,18.0)" -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property displayName
+$vs    = & $vswhere -latest -version "[17.0," -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property displayName
+$vsVer = & $vswhere -latest -version "[17.0," -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationVersion
 if (-not $vs) {
-    Write-Host "Visual Studio 2022 is installed without the C++ tools. Add 'Desktop development with C++' in the Visual Studio Installer." -ForegroundColor Red
+    Write-Host "Visual Studio 2022+ is installed without the C++ tools. Add 'Desktop development with C++' in the Visual Studio Installer." -ForegroundColor Red
     exit 1
 }
 Write-Host "== $vs, $(cmake --version | Select-Object -First 1)"
 
-$Generator = "Visual Studio 17 2022"
+$major = [int]($vsVer.Split('.')[0])
+$Generator = switch ($major) {
+    17      { "Visual Studio 17 2022" }
+    18      { "Visual Studio 18 2026" }
+    default { "Visual Studio 17 2022" }
+}
+Write-Host "== CMake generator: $Generator"
 
 if ($Tests) {
     Write-Host "== Unit tests (JUCE-free engine)"
