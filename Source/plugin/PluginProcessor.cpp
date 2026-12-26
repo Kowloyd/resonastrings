@@ -285,8 +285,8 @@ void ResonaStringsProcessor::processBlock (juce::AudioBuffer<float>& buffer, juc
 
     // Host tempo and transport (measured tremolo, arpeggiator, sequencer).
     resona::perf::TransportInfo transport;
-    if (auto* playHead = getPlayHead())
-        if (const auto position = playHead->getPosition())
+    if (auto* hostPlayHead = getPlayHead())
+        if (const auto position = hostPlayHead->getPosition())
         {
             if (const auto bpm = position->getBpm())
                 hostTempo = juce::jlimit (20.0, 400.0, *bpm);

@@ -436,9 +436,10 @@ bool parameterRange (const std::string& fullId, float& lo, float& hi)
             break;
         }
     }
-    static const std::map<std::string, std::pair<float, float>> ranges = {
+    struct Range { float lo, hi; }; // aggregate: no int->float pair conversion warnings (MSVC C4244)
+    static const std::map<std::string, Range> ranges = {
         { params::id::enabled, { 0, 1 } }, { params::id::pan, { -1, 1 } }, { params::id::spread, { 0, 1 } },
-        { params::id::articulation, { 0, kNumArticulations - 1 } }, { params::id::bowNoise, { 0, 1 } }, { params::id::bowPressure, { 0, 1 } },
+        { params::id::articulation, { 0.0f, static_cast<float> (kNumArticulations - 1) } }, { params::id::bowNoise, { 0, 1 } }, { params::id::bowPressure, { 0, 1 } },
         { params::id::damping, { 0, 1 } }, { params::id::body, { 0, 1 } }, { params::id::tune, { -50, 50 } },
         { params::id::soundMode, { 0, 2 } }, { params::id::residualMix, { 0, 1 } }, { params::id::physicalBlend, { 0, 1 } },
         { params::id::spectralMorph, { 0, 1 } }, { params::id::ensembleMode, { 0, 2 } }, { params::id::tightness, { 0, 1 } },
@@ -475,8 +476,8 @@ bool parameterRange (const std::string& fullId, float& lo, float& hi)
     const auto it = ranges.find (id);
     if (it == ranges.end())
         return false;
-    lo = it->second.first;
-    hi = it->second.second;
+    lo = it->second.lo;
+    hi = it->second.hi;
     return true;
 }
 } // namespace resona::presets
